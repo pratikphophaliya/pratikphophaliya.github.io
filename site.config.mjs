@@ -8,7 +8,7 @@ export const site = {
   links: [
     { icon: 'github', label: 'GitHub', url: 'https://github.com/pratikphophaliya' },
     { icon: 'codeforces', label: 'Codeforces', url: 'https://codeforces.com/profile/binanamakkaaalu' },
-    { icon: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/pratikphophaliya' },
+    { icon: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/pratik-phophaliya/' },
   ],
 };
 

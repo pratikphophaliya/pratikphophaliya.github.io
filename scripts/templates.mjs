@@ -17,7 +17,11 @@ const draftTag = (post) => (post.draft ? ' <span class="draft">Draft</span>' : '
 
 export function layout({ path, title, description, body, article = false }) {
   const fullTitle = title ? `${title} - ${site.name}` : site.name;
-  const onBlog = path.startsWith('/blog/');
+  const menu = [
+    { label: 'Home', url: '/', current: path === '/' },
+    { label: 'Blog', url: '/blog/', current: path.startsWith('/blog/') },
+    ...site.links,
+  ];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -41,9 +45,10 @@ export function layout({ path, title, description, body, article = false }) {
 <body${article ? ' class="on-post"' : ''}>
 <canvas id="dots" aria-hidden="true"></canvas>
 <header class="masthead">
-  <nav class="masthead-inner">
-    <a class="site-name" href="/">${esc(site.name)}</a>
-    <a class="blog-button" href="/blog/"${onBlog ? ' aria-current="page"' : ''}>Blog</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      ${menu.map((m) => `<li><a href="${esc(m.url)}"${m.current ? ' aria-current="page"' : ''}>${esc(m.label)}</a></li>`).join('\n      ')}
+    </ul>
   </nav>
 </header>
 <div class="page">
