@@ -20,7 +20,6 @@ export function layout({ path, title, description, body, article = false }) {
   const menu = [
     { label: 'Home', url: '/', current: path === '/' },
     { label: 'Blog', url: '/blog/', current: path.startsWith('/blog/') },
-    ...site.links,
   ];
   return `<!doctype html>
 <html lang="en">
